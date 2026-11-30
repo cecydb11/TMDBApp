@@ -1,16 +1,18 @@
 package com.example.tmdbapp.data.repository
 
-import coil3.network.HttpException
 import com.example.tmdbapp.data.ApiResult
+import com.example.tmdbapp.data.ErrorType
 import com.example.tmdbapp.data.model.MovieDetail
 import com.example.tmdbapp.data.model.MoviesResponse
 import com.example.tmdbapp.data.remote.TmdbApi
 import kotlinx.coroutines.CancellationException
 import kotlinx.serialization.SerializationException
 import okio.IOException
+import retrofit2.HttpException
 import java.net.SocketTimeoutException
+import javax.inject.Inject
 
-class MovieRepositoryImpl constructor(
+class MovieRepositoryImpl @Inject constructor(
     private val api: TmdbApi,
 ) : MovieRepository {
 
@@ -39,13 +41,13 @@ private suspend fun <T> safeApiCall(call: suspend () -> T): ApiResult<T> =
     } catch (e: CancellationException) {
         throw e
     } catch (e: SocketTimeoutException) {
-        throw e
+        ApiResult.Error(ErrorType.Timeout, e.message)
     } catch (e: IOException) {
-        throw e
+        ApiResult.Error(ErrorType.NoConnection, e.message)
     } catch (e: HttpException) {
-        throw e
+        ApiResult.Error(ErrorType.Http, e.message)
     } catch (e: SerializationException) {
-        throw e
+        ApiResult.Error(ErrorType.Parsing, e.message)
     } catch (e: Exception) {
-        throw e
+        ApiResult.Error(ErrorType.Unknown, e.message)
     }

@@ -1,7 +1,7 @@
 package com.example.tmdbapp.ui.common
 
-import androidx.room3.jarjarred.org.antlr.v4.tool.ErrorType
 import com.example.tmdbapp.data.ApiResult
+import com.example.tmdbapp.data.ErrorType
 
 sealed interface UiState<out T> {
     data object Loading : UiState<Nothing>
