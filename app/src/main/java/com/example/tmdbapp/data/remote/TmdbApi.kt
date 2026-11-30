@@ -1,4 +1,4 @@
-package com.example.tmdbapp.ui.theme
+package com.example.tmdbapp.data.remote
 
 import com.example.tmdbapp.data.model.MovieDetail
 import com.example.tmdbapp.data.model.MoviesResponse

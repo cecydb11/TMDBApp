@@ -1,7 +1,7 @@
 package com.example.tmdbapp.di
 
 import com.example.tmdbapp.BuildConfig
-import com.example.tmdbapp.ui.theme.TmdbApi
+import com.example.tmdbapp.data.remote.TmdbApi
 import com.jakewharton.retrofit2.converter.kotlinx.serialization.asConverterFactory
 import dagger.Module
 import dagger.Provides
