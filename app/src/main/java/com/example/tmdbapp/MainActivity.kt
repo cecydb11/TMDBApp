@@ -12,7 +12,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
 import com.example.tmdbapp.ui.theme.TMDBAppTheme
-import com.example.tmdbapp.ui.theme.TmdbApi
+import com.example.tmdbapp.data.remote.TmdbApi
 import dagger.hilt.android.AndroidEntryPoint
 import javax.inject.Inject
 
