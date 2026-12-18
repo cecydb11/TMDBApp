@@ -80,4 +80,7 @@ dependencies {
     implementation(libs.coil.compose)
     implementation(libs.coil.network.okhttp)
     implementation(libs.navigation.compose)
+
+    // Theming
+    implementation(libs.material.kolor)
 }
