@@ -6,6 +6,7 @@ import com.example.tmdbapp.data.ApiResult
 import com.example.tmdbapp.data.ErrorType
 import com.example.tmdbapp.data.model.MovieDetail
 import com.example.tmdbapp.fake.FakeMovieRepository
+import com.example.tmdbapp.navigation.Detail
 import com.example.tmdbapp.ui.common.UiState
 import com.example.tmdbapp.util.MainDispatcherRule
 import kotlinx.coroutines.test.runTest
@@ -28,7 +29,7 @@ class MovieDetailViewModelTest {
     )
 
     private fun viewModel(movieId: Int = 42) =
-        MovieDetailViewModel(fakeRepository, SavedStateHandle(mapOf(MovieDetailViewModel.KEY_MOVIE_ID to movieId)))
+        MovieDetailViewModel(fakeRepository, SavedStateHandle(mapOf(Detail::movieId.name to movieId)))
 
     @Test
     fun `initial state is Loading before the repository call resolves`() = runTest {
