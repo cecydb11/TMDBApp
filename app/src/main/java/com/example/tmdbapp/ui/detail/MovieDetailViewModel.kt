@@ -5,6 +5,7 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.example.tmdbapp.data.model.MovieDetail
 import com.example.tmdbapp.data.repository.MovieRepository
+import com.example.tmdbapp.navigation.Detail
 import com.example.tmdbapp.ui.common.UiState
 import com.example.tmdbapp.ui.common.toUiState
 import dagger.hilt.android.lifecycle.HiltViewModel
@@ -20,15 +21,13 @@ class MovieDetailViewModel @Inject constructor(
     savedStateHandle: SavedStateHandle,
 ) : ViewModel() {
 
-    companion object {
-        const val KEY_MOVIE_ID = "movieId"
-    }
-
     private val _uiState = MutableStateFlow<UiState<MovieDetail>>(UiState.Loading)
     val uiState: StateFlow<UiState<MovieDetail>> = _uiState.asStateFlow()
 
-    private val movieId: Int = checkNotNull(savedStateHandle[KEY_MOVIE_ID]) {
-        "MovieDetailViewModel requires a '$KEY_MOVIE_ID' nav argument"
+    // Nav Compose's type-safe `composable<Detail>` still stores each route property under its
+    // own name in the back-stack entry's SavedStateHandle, same as a traditional navArgument.
+    private val movieId: Int = checkNotNull(savedStateHandle.get<Int>(Detail::movieId.name)) {
+        "MovieDetailViewModel requires a '${Detail::movieId.name}' nav argument"
     }
 
     init {
